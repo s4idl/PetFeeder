@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "SAID",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 35.4, "left": -35.6, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -9.6, "left": -196.76, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -118.4,
+      "left": 92,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-ds1307", "id": "rtc2", "top": 100.2, "left": 134.5, "attrs": {} },
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": 259.43, "left": -47.93, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -17.7, "left": -397.7, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "rtc2:GND", "bb1:bn.4", "black", [ "h0" ] ],
+    [ "lcd1:GND", "bb1:tn.4", "black", [ "h0" ] ],
+    [ "lcd1:VCC", "bb1:tp.5", "red", [ "h0" ] ],
+    [ "rtc2:5V", "bb1:bp.5", "red", [ "h0" ] ],
+    [ "lcd1:SDA", "bb1:8t.a", "green", [ "h0" ] ],
+    [ "lcd1:SCL", "bb1:9t.a", "blue", [ "h0" ] ],
+    [ "rtc2:SDA", "bb1:8t.b", "green", [ "h0" ] ],
+    [ "rtc2:SCL", "bb1:9t.b", "blue", [ "h0" ] ],
+    [ "sd1:GND", "bb1:bn.7", "black", [ "h0" ] ],
+    [ "esp:19", "sd1:DO", "violet", [ "h19.2", "v230.4" ] ],
+    [ "esp:18", "sd1:SCK", "violet", [ "h9.6", "v240" ] ],
+    [ "bb1:tp.50", "bb1:bp.50", "red", [ "v0" ] ],
+    [ "bb1:bn.49", "bb1:tn.49", "black", [ "v0" ] ],
+    [ "sd1:CS", "esp:5", "violet", [ "h-96", "v-220.74" ] ],
+    [ "esp:5V", "bb1:bp.1", "red", [ "h0.15", "v38.4" ] ],
+    [ "esp:21", "bb1:8t.c", "orange", [ "h57.6", "v38.4" ] ],
+    [ "esp:22", "bb1:9t.b", "cyan", [ "h48", "v57.6" ] ],
+    [ "esp:3V3", "sd1:VCC", "red", [ "h-9.45", "v326.4", "h249.6", "v-38.4" ] ],
+    [ "esp:GND.2", "bb1:tn.1", "black", [ "v0", "h105.6" ] ],
+    [ "sd1:DI", "esp:23", "violet", [ "h-86.4", "v-288.09" ] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "ultrasonic1:ECHO", "esp:25", "limegreen", [ "v0" ] ],
+    [ "ultrasonic1:TRIG", "esp:26", "limegreen", [ "v0" ] ],
+    [ "ultrasonic1:VCC", "bb1:bp.2", "red", [ "v0" ] ],
+    [ "rtc2:GND", "bb1:17t.d", "", [ "$bb" ] ],
+    [ "rtc2:5V", "bb1:17t.e", "", [ "$bb" ] ],
+    [ "rtc2:SQW", "bb1:17b.f", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
